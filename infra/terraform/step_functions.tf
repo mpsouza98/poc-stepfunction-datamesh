@@ -16,6 +16,7 @@ locals {
             "--ODATE.$"       = "$.odate"
           }
         },
+        ResultPath = "$.sor_job",
         Next = "RunSOTGlue"
       },
       RunSOTGlue = {
@@ -30,16 +31,19 @@ locals {
             "--ODATE.$"    = "$.odate"
           }
         },
+        ResultPath = "$.sot_job",
         Next = "SpecAggregation"
       },
       SpecAggregation = {
         Type = "Task",
         Resource = aws_lambda_function.spec_aggregation.arn,
+        ResultPath = "$.spec",
         Next = "PartitionValidation"
       },
       PartitionValidation = {
         Type = "Task",
         Resource = aws_lambda_function.partition_validator.arn,
+        ResultPath = "$.validation",
         End = true
       }
     }
