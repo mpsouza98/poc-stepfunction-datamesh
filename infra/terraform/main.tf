@@ -108,3 +108,16 @@ output "sns_spec_partition_alerts_arn" {
 output "sor_bucket" { value = aws_s3_bucket.sor.bucket }
 output "sot_bucket" { value = aws_s3_bucket.sot.bucket }
 output "spec_bucket" { value = aws_s3_bucket.spec.bucket }
+
+# Athena Workgroup for SPEC queries
+resource "aws_athena_workgroup" "spec" {
+  name = "${local.name_base}_${var.environment}_wg"
+  configuration {
+    result_configuration {
+      output_location = "s3://${aws_s3_bucket.spec.bucket}/athena-results/"
+    }
+    enforce_workgroup_configuration = true
+    publish_cloudwatch_metrics_enabled = true
+  }
+  tags = local.tags
+}

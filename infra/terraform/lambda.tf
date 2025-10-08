@@ -49,6 +49,8 @@ resource "aws_lambda_function" "spec_aggregation" {
       BUSINESS_DAYS_WINDOW = 5
       SPEC_BUCKET          = aws_s3_bucket.spec.bucket
       ALERTS_TOPIC_ARN     = aws_sns_topic.spec_partition_alerts.arn
+      ATHENA_OUTPUT        = "s3://${aws_s3_bucket.spec.bucket}/athena-results/"
+      ATHENA_WORKGROUP     = aws_athena_workgroup.spec.name
     }
   }
 }
